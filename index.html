@@ -101,12 +101,17 @@ details.note .nbody strong{color:var(--ink)}
 .tension p:last-child{margin-bottom:0}
 
 /* tables */
-.tbl{overflow-x:auto;margin:1.6rem -0.25rem 2rem;-webkit-overflow-scrolling:touch}
-table{border-collapse:collapse;width:100%;font-size:.94rem;line-height:1.5}
-th{font-family:var(--display);font-size:1.08rem;font-weight:700;text-align:left;color:var(--purple);border-bottom:1.5px solid var(--goldf);padding:.5rem .65rem}
-td{padding:.55rem .65rem;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl{overflow-x:auto;margin:1.7rem -0.25rem 2.1rem;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.94rem;line-height:1.52}
+th{font-family:var(--display);font-size:1.08rem;font-weight:700;text-align:left;vertical-align:bottom;line-height:1.25;color:var(--purple);border-bottom:1.5px solid var(--goldf);padding:.55rem .75rem}
+td{padding:.6rem .75rem;border-bottom:1px solid var(--rule);vertical-align:top}
+td p{margin:0 0 .48rem}
+td p:last-child{margin-bottom:0}
 tr:last-child td{border-bottom:0}
-@media (min-width:900px){.tbl-wide{margin-left:-3.5rem;margin-right:-3.5rem}}
+@media (min-width:720px){
+ .tbl:has(th:nth-child(3)),.tbl-wide{width:min(58rem,calc(100vw - 2.5rem));max-width:none;margin-left:50%;margin-right:0;transform:translateX(-50%)}
+ .tbl:has(th:nth-child(5)){width:min(66rem,calc(100vw - 2.5rem))}
+}
 table.census th:not(:first-child),table.census td:not(:first-child){white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
 table.census tr.sub td{border-top:1.5px solid var(--rule);border-bottom:1.5px solid var(--rule);background:color-mix(in srgb,var(--panel) 68%,transparent)}
 table.census tr.grand td{border-top:1.5px solid var(--goldf);background:color-mix(in srgb,var(--goldf) 10%,transparent);color:var(--ink)}
@@ -225,6 +230,7 @@ footer .knot i:nth-child(1){background:var(--purple)}footer .knot i:nth-child(2)
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.controls,nav.toc{display:none}.hero{min-height:auto;padding-top:14rem}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 /* stacked tone marks over macrons & dotted circles */
+.tkw{white-space:nowrap}
 .tk{position:relative;display:inline-block;line-height:1}
 .tk::after{content:attr(data-m);position:absolute;left:50%;top:-.26em;transform:translateX(-50%);font-size:.92em;line-height:1;pointer-events:none}
 .tk.cap::after{top:-.44em}
@@ -844,7 +850,7 @@ em .tk::after,i .tk::after{left:58%}
 <tr><th>Season</th><th>Ages</th><th>Stage &amp; Purpose</th></tr>
 </thead>
 <tbody>
-<tr><td data-label="Season"><strong>Clay</strong> · <em>Taulē̌n</em><br><em>(Learning)</em></td><td data-label="Ages">0 to 59<br><em>(4 fifteen-year quarters)</em></td><td data-label="Stage &amp; Purpose"><strong>0–15:</strong> Childhood in the warmth of the House hearth, crowned by the Suttīḷis Homecoming (<em>gūvēn</em>).<br><strong>15–30:</strong> Exacting polymath schooling across law, physics, logistics, and ethics under House elders.<br><strong>30–45 (The 15-Year Walk · <em>Mōṇvīā</em>):</strong> Muted and unnamed beyond their home worlds, walking the common roads among dozens of races, forging lifelong friendships and occasional mortal loves that can bear no children and must outlive the road.<br><strong>45–60:</strong> Return to high courts, marriage (customarily 45–50), and senior deputy seasoning ahead of Flame.</td></tr>
+<tr><td data-label="Season"><strong>Clay</strong> · <em>Taulē̌n</em><br><em>(Learning)</em></td><td data-label="Ages">0 to 59<br><em>(4 fifteen-year quarters)</em></td><td data-label="Stage &amp; Purpose"><p><strong>0–15:</strong> Childhood in the warmth of the House hearth, crowned by the Suttīḷis Homecoming (<em>gūvēn</em>).</p><p><strong>15–30:</strong> Exacting polymath schooling across law, physics, logistics, and ethics under House elders.</p><p><strong>30–45 (The 15-Year Walk · <em>Mōṇvīā</em>):</strong> Muted and unnamed beyond their home worlds, walking the common roads among dozens of races, forging lifelong friendships and occasional mortal loves that can bear no children and must outlive the road.</p><p><strong>45–60:</strong> Return to high courts, marriage (customarily 45–50), and senior deputy seasoning ahead of Flame.</p></td></tr>
 <tr><td data-label="Season"><strong>Flame</strong> · <em>Yānā́r</em><br><em>(Holding)</em></td><td data-label="Ages">60 to 120<br><em>(Seats: enter 55–75 for 60-yr watch)</em></td><td data-label="Stage &amp; Purpose">~15,000 active Tenēren. Because each Warden or <em>Kōrvāng</em> seat opens once every sixty years to peers aged 55–75 (averaging ~250 contenders), every House divides proudly into <strong>Crown-Window Cohorts</strong> contending in blind trials for the sixty-year watch (retiring 115–135) and off-cycle <strong>Banner Cohorts</strong> who pour their strength into <em>Cēndhar</em> commands, Circuit Justiciarships, Master Gate-Calibration, and <em>Kōḷium Chīngān</em> audits.</td></tr>
 <tr><td data-label="Season"><strong>Ash</strong> · <em>Khākē̂n</em><br><em>(Imparting)</em></td><td data-label="Ages">115–135 to natural death<br><em>(~26,250 elders)</em></td><td data-label="Stage &amp; Purpose">Executive office handed back to the realm. Still bearing the vigour of mid-life with a full century ahead, elders lift rising generations as Academy Grandmasters, Clay mentors, emeritus Audit jurists, Deep-Chart scholars, chroniclers, and occasional time-locked Caretaker Regents.</td></tr>
 </tbody>
@@ -947,8 +953,8 @@ em .tk::after,i .tk::after{left:58%}
 
 <h3>The long chain and direct ballots over the Galactic Web</h3>
 <figure class="chain"><div class="tiers">
-<div class="tier held" style="--w:40%"><b>0 · Kōrvāng</b><span>1, the sovereign (House Ādhvarōn)</span></div>
-<div class="tier held" style="--w:47.5%"><b>1 · Wardens (<em>Līnvāngai</em>)</b><span>20, one per House &amp; Sectorate</span></div>
+<div class="tier held" style="--w:40%"><b>0 · Kōrvāng</b><span>1, the Crown-Sovereign (House Ādhvarōn; also Warden of the Quiet Spur)</span></div>
+<div class="tier held" style="--w:47.5%"><b>1 · Wardens (<em>Līnvāngai</em>)</b><span>19, heads of the other nineteen Houses &amp; Sectorates</span></div>
 <div class="tier" style="--w:55%"><b>2 · Sector Marshals (<em>Chūdhārai</em>)</b><span>1,014 · elected directly via Galactic Web + Guild/School slates</span></div>
 <div class="tier" style="--w:62.5%"><b>3 · Subsector Consuls (<em>Kōnsūḷai</em>)</b><span>150,826 · balancing 30–60 Core vs. 150–300 outer Clusters</span></div>
 <div class="tier" style="--w:70%"><b>4 · Cluster Magistrates (<em>Prētōrai</em>)</b><span>18.43 million · one per <em>Xiōdvīp</em>; answers instant alarm lines within seconds</span></div>
@@ -1476,7 +1482,7 @@ em .tk::after,i .tk::after{left:58%}
 <tr><td data-label="Measure">Vessels</td><td data-label="Figure">20 billion</td><td data-label="Note">6B patrol cruisers, 6B transports/Arks, 5.98B auxiliaries, 2B destroyers/frigates, 20M battleships/carriers, 1,000 <em>Cēndhar</em></td></tr>
 <tr><td data-label="Measure"><em>Cēndhar</em> Colossi</td><td data-label="Figure">1,000</td><td data-label="Note">100–140 km mobile battle stations (~5M crew; up to 50M embarked); sole <em>Cēn</em> Needle-bearers</td></tr>
 <tr><td data-label="Measure">Gates (<em>Dhvōr</em>)</td><td data-label="Figure">18.43M lane · 150,826 trunk · 412 Grand</td><td data-label="Note">Maintained by <em>Kōḷium Sīdhvōr</em>; Sovereign Tides for solo <em>Cēndhar</em> crossings</td></tr>
-<tr><td data-label="Measure">Long chain offices</td><td data-label="Figure">1 Kōrvāng · 20 Wardens · 1,014 Marshals · 150,826 Consuls · 18.43M Magistrates</td><td data-label="Note">Plus 289.4M system governors, 774.6M world governors, ~96B district wardens, ~24.1T town heads</td></tr>
+<tr><td data-label="Measure">Long chain offices</td><td data-label="Figure">1 Kōrvāng · 19 Wardens · 1,014 Marshals · 150,826 Consuls · 18.43M Magistrates</td><td data-label="Note">Plus 289.4M system governors, 774.6M world governors, ~96B district wardens, ~24.1T town heads</td></tr>
 </tbody>
 </table></div>
 
@@ -1632,7 +1638,7 @@ em .tk::after,i .tk::after{left:58%}
 <div class="tbl"><table class="stack">
 <thead><tr><th>Title</th><th>Say it</th><th>Role</th></tr></thead>
 <tbody>
-<tr><td data-label="Title"><strong><em>Sabhā Sattavāṇ</em></strong></td><td data-label="Say it">sa-BHAA sat-ta-VAAN <em>(curled n)</em></td><td data-label="Role">The Imperial Court of the <em>Kōrvāng</em> and Twenty Wardens</td></tr>
+<tr><td data-label="Title"><strong><em>Sabhā Sattavāṇ</em></strong></td><td data-label="Say it">sa-BHAA sat-ta-VAAN <em>(curled n)</em></td><td data-label="Role">The Imperial Court of the <em>Kōrvāng</em> and Nineteen Wardens</td></tr>
 <tr><td data-label="Title"><strong><em>Tīngōr Vīsēn</em></strong></td><td data-label="Say it">teen-GOHR vee-SAYN</td><td data-label="Role">The Twentyfold Directorate (all twenty executive Ministries)</td></tr>
 <tr><td data-label="Title"><strong><em>Sabhā Ōmnivāk</em></strong></td><td data-label="Say it">sa-BHAA ohm-ni-VAAK</td><td data-label="Role">Standing 513-seat Pan-Species Council at <em>Jhilvāng</em></td></tr>
 <tr><td data-label="Title"><strong><em>Kōḷium Chīngān</em></strong></td><td data-label="Say it">KOH-lyum cheeng-AAN <em>(curled l; flat puffed ch)</em></td><td data-label="Role">College of the Clear Eye: Citizen Audit Tribunals &amp; Censorate</td></tr>
@@ -1772,6 +1778,10 @@ em .tk::after,i .tk::after{left:58%}
  grad('neb-g', [[0, '#e6b94a', .16], [.38, '#8c3fd1', .10], [.72, '#3b185e', .03], [1, '#120a1c', 0]]);
  grad('lamp', [[0, '#fff7dc', .82], [.16, '#ffd98a', .34], [.48, '#d9a452', .09], [1, '#ffd98a', 0]]);
  grad('lampEm', [[0, '#d0ffea', .82], [.18, '#58dca0', .36], [.50, '#2a8c66', .10], [1, '#58dca0', 0]]);
+ grad('lampGold', [[0, '#ffefc8', .85], [.22, '#e6a84c', .40], [.54, '#a66824', .12], [1, '#d98a38', 0]]);
+ grad('lampStream', [[0, '#f4eeff', .80], [.18, '#cbb9ee', .34], [.52, '#7d62b3', .10], [1, '#9d82d4', 0]]);
+ grad('lampBlue', [[0, '#eef7ff', .88], [.18, '#9ecbff', .42], [.50, '#4f7fc9', .12], [1, '#79a8ef', 0]]);
+ grad('lampFar', [[0, '#e8f0ff', .72], [.22, '#a7bce0', .28], [.55, '#6078a3', .08], [1, '#7a92bd', 0]]);
  grad('globe', [[0, '#623a8c', 1], [.36, '#391f5a', 1], [.72, '#1a0d2c', 1], [1, '#090412', 1]], '74%', '33%', '28%');
  grad('globe-night', [[0, '#07020f', 0], [.52, '#07020f', .06], [.82, '#07020f', .54], [1, '#05010a', .78]], '78%', '30%', '24%');
  grad('atmo', [[.78, '#b48cff', 0], [.93, '#b48cff', .24], [.98, '#ffdcb0', .38], [1, '#ffdcb0', 0]]);
@@ -1795,17 +1805,17 @@ em .tk::after,i .tk::after{left:58%}
  el('ellipse', { cx: 690, cy: 425, rx: 410, ry: 185, transform: 'rotate(-24 690 425)', fill: 'url(#neb-v)', opacity: .65 }, gSky);
  el('circle', { cx, cy, r: 340, fill: 'url(#neb-g)' }, gSky);
 
- // All 6 distant satellite Lamps as delicate angled galaxy smudges (including emerald Vīlüṇ)
+ // All 6 satellite Lamps arranged after the Sattavāṇum Atlas (left: Vīlüṇ & Ghuḍḍān; upper arc: Xētum -> distant Dvā̂ṇis; right: Bhautūris & Āṛvāḷ)
  [
-  [-210, 130, 52, 23, -24, 'lamp'],
-  [1135, 625, 60, 27, 18, 'lamp'],
-  [155, 86, 42, 19, -15, 'lamp'],
-  [298, 250, 50, 23, -30, 'lampEm'],
-  [1160, 72, 40, 18, 26, 'lamp'],
-  [455, 650, 46, 20, -12, 'lamp']
- ].forEach(([x, y, rx, ry, rot, gId]) => {
-  el('ellipse', { cx: x, cy: y, rx, ry, transform: `rotate(${rot} ${x} ${y})`, fill: `url(#${gId})`, opacity: .78 }, gSky);
-  el('circle', { cx: x, cy: y, r: '1.5', fill: gId === 'lampEm' ? '#d4ffec' : '#fff5d6', opacity: .82 }, gSky);
+  [95,   148, 54, 21, -8,  'lampEm',     '#d4ffec', .80],
+  [215,  258, 34, 24, 22,  'lampGold',   '#ffe9b8', .82],
+  [465,  96,  68, 14, -10, 'lampStream', '#f2eaff', .78],
+  [612,  46,  24, 11, -22, 'lampFar',    '#dce8ff', .62],
+  [1108, 212, 42, 26, 30,  'lampBlue',   '#e6f4ff', .84],
+  [1135, 595, 62, 30, -32, 'lamp',       '#fff5d6', .78]
+ ].forEach(([x, y, rx, ry, rot, gId, coreCol, op]) => {
+  el('ellipse', { cx: x, cy: y, rx, ry, transform: `rotate(${rot} ${x} ${y})`, fill: `url(#${gId})`, opacity: op }, gSky);
+  el('circle', { cx: x, cy: y, r: rx < 30 ? '1.1' : '1.5', fill: coreCol, opacity: op }, gSky);
  });
 
  // Wide-bound starfield so ultrawides stay star-filled edge to edge
@@ -2210,20 +2220,27 @@ em .tk::after,i .tk::after{left:58%}
   for (let n; (n = walk.nextNode()); ) tNodes.push(n);
   tNodes.forEach(n => {
     const text = unpack(n.nodeValue);
-    toneRe.lastIndex = 0;
     const frag = document.createDocumentFragment();
-    let last = 0, m;
-    while ((m = toneRe.exec(text))) {
-      if (m.index > last) frag.append(text.slice(last, m.index));
-      const sp = document.createElement('span');
-      const ch = m[1];
-      sp.className = 'tk' + (ch === '◌' ? ' dot' : /[ĀĒĪŌŪǕ]/.test(ch) ? ' cap' : '');
-      sp.dataset.m = toneMap[m[2]];
-      sp.textContent = ch;
-      frag.append(sp);
-      last = toneRe.lastIndex;
-    }
-    if (last < text.length) frag.append(text.slice(last));
+    text.split(/(\s+)/).forEach(part => {
+      if (!part) return;
+      if (!hasTone.test(part)) { frag.append(part); return; }
+      const wrap = document.createElement('span');
+      wrap.className = 'tkw';
+      toneRe.lastIndex = 0;
+      let last = 0, m;
+      while ((m = toneRe.exec(part))) {
+        if (m.index > last) wrap.append(part.slice(last, m.index));
+        const sp = document.createElement('span');
+        const ch = m[1];
+        sp.className = 'tk' + (ch === '◌' ? ' dot' : /[ĀĒĪŌŪǕ]/.test(ch) ? ' cap' : '');
+        sp.dataset.m = toneMap[m[2]];
+        sp.textContent = ch;
+        wrap.append(sp);
+        last = toneRe.lastIndex;
+      }
+      if (last < part.length) wrap.append(part.slice(last));
+      frag.append(wrap);
+    });
     n.replaceWith(frag);
   });
 
